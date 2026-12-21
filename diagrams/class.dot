@@ -1,0 +1,20 @@
+digraph {
+ graph [bgcolor="white", pad=0.15, nodesep=0.32, ranksep=0.32];
+ node [fontname="Arial", fontsize=13, shape=box, style="rounded,filled", fillcolor="#eef4fc", color="#3e648e"];
+ edge [fontname="Arial", fontsize=11, color="#5f7085"];
+
+node [shape=record,style=filled];
+Service [label="{DeliveryService|- factory: DeliveryPolicyFactory\l|+ calculate(DeliveryRequest): double\l+ addMinWeight(): double\l}"];
+Factory [label="{DeliveryPolicyFactory|+ get(DeliveryType): DeliveryPolicy\l}"];
+Policy [label="{«interface» DeliveryPolicy|+ supports(DeliveryRequest): boolean\l+ calculateCost(DeliveryRequest): double\l}"];
+Standard [label="{StandardCourierPolicy|MIN_WEIGHT = 0.1\lMAX_WEIGHT = 20\l|+ supports()\l+ calculateCost()\l}"];
+Express [label="{ExpressPolicy|MIN_WEIGHT = 0.1\lMAX_WEIGHT = 10\l|+ supports()\l+ calculateCost()\l}"];
+Pickup [label="{PickupPolicy|+ supports(): true\l+ calculateCost(): double\l}"];
+Request [label="{DeliveryRequest «record»|type: DeliveryType\ldistanceKm, weightKg,\lorderAmount: double\l}"];
+Type [label="{DeliveryType «enum»|STANDARD\lEXPRESS\lPICKUP\l}"];
+SelfCheck [label="{SelfCheck|+ main(String[])\l}"];
+SelfCheck->Service [style=dashed];SelfCheck->Policy [style=dashed];
+Service->Factory;Service->Policy [style=dashed];Service->Request [style=dashed];Factory->Type;
+Factory->{Standard Express Pickup} [style=dotted,label="создаёт"];
+{Standard Express Pickup}->Policy [style=dashed,arrowhead=empty];Request->Type;
+}

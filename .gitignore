@@ -1,0 +1,9 @@
+build/
+out/
+.idea/
+*.iml
+*.class
+*.log
+.jdk/
+REPORT.docx
+REPORT.pdf

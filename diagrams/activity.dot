@@ -1,0 +1,15 @@
+digraph {
+ graph [bgcolor="white", pad=0.15, nodesep=0.32, ranksep=0.32];
+ node [fontname="Arial", fontsize=13, shape=box, style="rounded,filled", fillcolor="#eef4fc", color="#3e648e"];
+ edge [fontname="Arial", fontsize=11, color="#5f7085"];
+
+s [label="Начало: DeliveryRequest",shape=oval]; f [label="factory.get(type)"];
+p [label="Выбрана реализация DeliveryPolicy"]; sup [label="policy.supports(request)?",shape=diamond];
+test [label="STANDARD: 0.1 ≤ вес ≤ 20\nEXPRESS: 0.1 ≤ вес ≤ 10\nPICKUP: true",shape=note];
+cost [label="policy.calculateCost(request)\nполиморфный вызов"];
+formula [label="STANDARD: max(500, km × 50)\nEXPRESS: max(1000, km × 100) + 1% заказа\nPICKUP: 0",shape=note];
+err [label="IllegalArgumentException:\nUnsupported delivery"];
+result [label="Возвратить стоимость"];e [label="Конец",shape=oval];
+s->f->p->sup;sup->test [style=dotted,arrowhead=none];sup->err [label="нет"];err->e;
+sup->cost [label="да"];cost->formula [style=dotted,arrowhead=none];cost->result->e;
+}
